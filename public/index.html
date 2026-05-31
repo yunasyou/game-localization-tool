@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Localization Pipeline</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">T</span>
+          <span>Localization Hub</span>
+        </div>
+        <div>
+          <p class="eyebrow">Customer translation workflow</p>
+          <h1>Translation Pipeline</h1>
+        </div>
+        <span id="statusText" class="status-pill">Ready</span>
+      </header>
+
+      <section class="workspace">
+        <div class="hero-panel">
+          <p>Built for high-volume game content teams.</p>
+          <strong>Upload. Translate. Download.</strong>
+        </div>
+
+        <form id="translationForm" class="panel" enctype="multipart/form-data">
+          <div class="form-grid">
+            <label>
+              Source language
+              <select name="sourceLanguage"></select>
+            </label>
+            <label>
+              Target language
+              <select name="targetLanguage"></select>
+            </label>
+            <label>
+              Use glossary and translate all X strings accurately.
+              <input name="stringCount" type="number" min="1" step="1" placeholder="X" required />
+            </label>
+          </div>
+
+          <label class="upload-zone" for="excelFile">
+            <input id="excelFile" name="excelFile" type="file" accept=".xlsx" required />
+            <span class="upload-title">Upload Excel workbook</span>
+            <span id="fileName" class="upload-meta">.xlsx only</span>
+          </label>
+
+          <label>
+            Pipeline instruction
+            <textarea name="instruction" rows="5">Run the full translation pipeline for this CSV.
+Keep exact source casing.
+Return Excel and fill results back into the fields.
+Results will be validated by another AI.</textarea>
+          </label>
+
+          <div class="actions">
+            <button id="translateButton" type="submit">Translate Excel</button>
+            <a id="downloadLink" class="download-link" hidden>Download translated Excel</a>
+          </div>
+        </form>
+
+        <aside class="summary">
+          <div class="metric">
+            <span>Input</span>
+            <strong>Excel</strong>
+          </div>
+          <div class="metric">
+            <span>Output</span>
+            <strong>.xlsx</strong>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
